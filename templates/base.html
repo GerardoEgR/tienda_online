@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}The Hub Store - E-Commerce{% endblock %}</title>
+    {% load django_bootstrap5 %}
+		{% load bootstrap_icons %}
+    {% bootstrap_css %}
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+			<div class="container">
+				<a class="navbar-brand d-inline-flex align-items-center" href="{% url 'products:product_list' %}">
+					{% bs_icon 'bag-fill' size='1.2em' %}  <span class="ms-3">The Hub Store - E-Commerce</span>
+				</a>
+				<button
+						class="navbar-toggler"
+						type="button"
+						data-bs-toggle="collapse"
+						data-bs-target="#navbarNav"
+				>
+					<span class="navbar-toggler-icon"></span>
+				</button>
+            {% if request.user.is_authenticated %}
+          <div class="d-flex align-items-center">
+              <p class="text-white-50 m-3">Hola, {{ request.user.username }}</p>
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'accounts:logout' %}">Cerrar Sesión</a>
+                </li>
+              </ul>
+            {% endif %}
+			</div>
+		</nav>
+
+    <div class="container mt-5">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    {% bootstrap_javascript %}
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+
+{% block content %}
+	<section>
+		<form method="post">
+			{% csrf_token %}
+			{% bootstrap_form form %}
+			<div class="d-grid">
+				{% bootstrap_button button_type="submit" button_class="btn-dark btn-lg" content="Iniciar Sesión" %}
+			</div>
+		</form>
+	</section>
+
+{% endblock %}
+
+{% bootstrap_javascript %}

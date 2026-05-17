@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+	<div class="row justify-content-center my-5">
+		<div class="col-12 col-sm-10 col-md-6 col-lg-5">
+
+			<!-- Card del formulario, mismo estilo que la sección hero -->
+			<div class="bg-white rounded-3 border shadow p-4 p-md-5">
+
+				<!-- Encabezado -->
+				<div class="text-center mb-4">
+					<span style="font-size: 2.5rem;">🛒</span>
+					<h2 class="fw-bold mt-2">Bienvenido</h2>
+					<p class="text-secondary">Crea una cuenta nueva en Bookverse</p>
+				</div>
+
+				<!-- Formulario -->
+				{% include "./../components/register-form.html" %}
+
+				<!-- Separador -->
+				<hr class="my-4"/>
+
+				<!-- Link a login -->
+				<p class="text-center text-secondary mb-0">
+					¿Tienes cuenta?
+					<a href="{% url 'accounts:login' %}" class="text-dark fw-semibold">
+						Inicia Sesión aquí
+					</a>
+				</p>
+
+			</div>
+		</div>
+	</div>
+{% endblock %}
